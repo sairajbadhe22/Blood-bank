@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❤️ MCOE Blood Bank</title>
+  <style>
+    /* ---------------- Base Styles ---------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6e6 0%, #fff5f5 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* ---------------- Header ---------------- */
+    header {
+      background: linear-gradient(90deg, #ff4d4d, #ff1a1a);
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #ffe6e6;
+      padding: 15px 0;
+      border-bottom: 2px solid #ffc2c2;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff1a1a;
+      margin: 0 20px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    nav a:hover {
+      background: #ff1a1a;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    /* ---------------- Hero Section ---------------- */
+    .hero {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .hero h2 {
+      color: #ff1a1a;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* ---------------- Sections ---------------- */
+    section h3 {
+      color: #ff1a1a;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      border-left: 6px solid #ff4d4d;
+      padding-left: 12px;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 50px;
+      transition: transform 0.2s;
+    }
+
+    form:hover {
+      transform: translateY(-3px);
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #444;
+    }
+
+    input:not([type="submit"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #ff4d4d;
+      box-shadow: 0 0 8px rgba(255, 77, 77, 0.3);
+      outline: none;
+    }
+
+    button {
+      background: #ff1a1a;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      background: #ff4d4d;
+      transform: scale(1.05);
+    }
+
+    /* ---------------- Search Results ---------------- */
+    .search-results {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-results h4 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #ff1a1a;
+      border-bottom: 2px solid #ffd6d6;
+      padding-bottom: 6px;
+    }
+
+    .search-results h5 {
+      color: #ff4d4d;
+      margin-top: 20px;
+      border-top: 1px dashed #ffc2c2;
+      padding-top: 12px;
+    }
+
+    .donor-card {
+      background: #fff0f0;
+      border-left: 6px solid #ff4d4d;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .donor-card.alternative {
+      border-left: 6px solid #ffa500;
+      background-color: #fff8e6;
+    }
+
+    .donor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .donor-card h4 {
+      margin-bottom: 5px;
+      font-size: 1.2rem;
+      color: #ff1a1a;
+    }
+
+    .donor-card p strong {
+      color: #444;
+    }
+
+    /* ---------------- Dashboard ---------------- */
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card h4 {
+      color: #ff1a1a;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* ---------------- Footer ---------------- */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(90deg, #ff4d4d, #ff1a1a);
+      color: white;
+      font-size: 0.95rem;
+      margin-top: 50px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---------------- Tabs ---------------- */
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ffd6d6;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      background: #ffe6e6;
+      margin-right: 5px;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.3s;
+    }
+
+    .tab.active {
+      background: #ff1a1a;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ---------------- Loading Spinner ---------------- */
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #ff1a1a;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 2s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------------- Notification ---------------- */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.3s;
+    }
+
+    .notification.success {
+      background: #4CAF50;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .notification.error {
+      background: #ff1a1a;
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+
+<body>
+  <header>❤️ MCOE Blood Bank</header>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#register">Register Donor</a>
+    <a href="#search">Find Match</a>
+    <a href="#request">Blood Request</a>
+    <a href="#about">About Us</a>
+  </nav>
+
+  <div class="container">
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <h3>📊 Dashboard</h3>
+      <div class="dashboard-stats" id="stats">
+        <div class="stat-card">
+          <h4>Total Donors</h4>
+          <div class="number" id="totalDonors">0</div>
+        </div>
+        <div class="stat-card">
+          <h4>Active Requests</h4>
+          <div class="number" id="activeRequests">0</div>
+        </div>
+        <div class="stat-card">
+          <h4>Blood Units Available</h4>
+          <div class="number" id="bloodUnits">0</div>
+        </div>
+        <div class="stat-card">
+          <h4>Lives Saved</h4>
+          <div class="number" id="livesSaved">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donor Registration -->
+    <section id="register">
+      <h3>➕ Donor Registration</h3>
+      <form id="donorForm">
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter full name" required />
+
+        <label>Age:</label>
+        <input type="number" id="age" min="18" max="65" required />
+
+        <label>Blood Group:</label>
+        <select id="bloodGroup" required>
+          <option value="">Select Blood Group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+
+        <label>City / Locality:</label>
+        <input type="text" id="city" placeholder="Enter your city" required />
+
+        <label>Contact (Phone/Email):</label>
+        <input type="text" id="contact" placeholder="9876543210 or email@example.com" required />
+
+        <label>Last Donation Date:</label>
+        <input type="date" id="lastDonation" />
+
+        <label>Health Conditions (if any):</label>
+        <textarea id="healthConditions" placeholder="Any health conditions we should know about..."></textarea>
+
+        <button type="submit">Register as Donor</button>
+      </form>
+    </section>
+
+    <!-- Donor Search -->
+    <section id="search">
+      <h3>🔍 Find a Donor</h3>
+      <form id="searchForm">
+        <label>Blood Group Needed:</label>
+        <select id="searchBloodGroup" required>
+          <option value="">Select Blood Group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+
+        <label>City / Locality:</label>
+        <input type="text" id="searchCity" placeholder="Enter city" required />
+
+        <button type="submit">Search Donors</button>
+      </form>
+
+      <div class="search-results" id="results">
+        <h4>Search Results:</h4>
+        <p>Your donor results will appear here after searching.</p>
+      </div>
+    </section>
+
+    <!-- Blood Request -->
+    <section id="request">
+      <h3>🆘 Request Blood</h3>
+      <form id="requestForm">
+        <label>Patient Name:</label>
+        <input type="text" id="patientName" placeholder="Enter patient name" required />
+
+        <label>Required Blood Group:</label>
+        <select id="requestBloodGroup" required>
+          <option value="">Select Blood Group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+
+        <label>Units Required:</label>
+        <input type="number" id="unitsRequired" min="1" max="10" required />
+
+        <label>Hospital:</label>
+        <input type="text" id="hospital" placeholder="Hospital name" required />
+
+        <label>City:</label>
+        <input type="text" id="requestCity" placeholder="City" required />
+
+        <label>Urgency:</label>
+        <select id="urgency" required>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="critical">Critical</option>
+        </select>
+
+        <label>Contact Person:</label>
+        <input type="text" id="contactPerson" placeholder="Contact person name" required />
+
+        <label>Contact Number:</label>
+        <input type="text" id="contactNumber" placeholder="Contact number" required />
+
+        <label>Additional Information:</label>
+        <textarea id="additionalInfo" placeholder="Any additional information..."></textarea>
+
+        <button type="submit">Submit Request</button>
+      </form>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h3>💡 About MCOE Bloodbank</h3>
+      <p>MCOE Blood Bank connects verified blood donors with those in need quickly. Our mission is to save lives by
+        providing a fast, reliable, and organized platform for blood donation and requests.</p>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="mission">Mission</div>
+        <div class="tab" data-tab="team">Our Team</div>
+        <div class="tab" data-tab="contact">Contact</div>
+      </div>
+
+      <div class="tab-content active" id="mission">
+        <p>To create a robust network of voluntary blood donors and ensure timely availability of safe blood for
+          patients in need.</p>
+      </div>
+
+      <div class="tab-content" id="team">
+        <p>Our team consists of dedicated healthcare professionals, software developers, and volunteers working together
+          to save lives.</p>
+      </div>
+
+      <div class="tab-content" id="contact">
+        <p>Email: contact@mcoe.org<br>Phone: +91-9876543210<br>Address: MCOE Campus, Mumbai</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 MCOE Blood Bank | Designed with ❤️ for a Cause
+  </footer>
+
+  <div id="notification" class="notification"></div>
+
+  <script>
+    // API Base URL
+    const API_BASE = 'http://localhost:3000/api';
+
+    // Show notification
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.className = `notification ${type}`;
+
+      setTimeout(() => {
+        notification.className = 'notification';
+      }, 3000);
+    }
+
+    // Load dashboard stats
+    async function loadDashboardStats() {
+      try {
+        const response = await fetch(`${API_BASE}/dashboard/stats`);
+        const stats = await response.json();
+
+        document.getElementById('totalDonors').textContent = stats.totalDonors;
+        document.getElementById('activeRequests').textContent = stats.activeRequests;
+        document.getElementById('bloodUnits').textContent = stats.bloodUnits;
+        document.getElementById('livesSaved').textContent = stats.livesSaved;
+      } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+      }
+    }
+
+    // Tab functionality
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs and contents
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        const tabId = tab.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+
+    // Donor Registration
+    document.getElementById("donorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const donor = {
+        name: document.getElementById("name").value.trim(),
+        age: document.getElementById("age").value.trim(),
+        bloodGroup: document.getElementById("bloodGroup").value,
+        city: document.getElementById("city").value.trim().toLowerCase(),
+        contact: document.getElementById("contact").value.trim(),
+        lastDonation: document.getElementById("lastDonation").value,
+        healthConditions: document.getElementById("healthConditions").value.trim(),
+        isActive: true
+      };
+
+      try {
+        const response = await fetch(`${API_BASE}/donors`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(donor)
+        });
+
+        if (response.ok) {
+          showNotification(`🎉 Success! Donor ${donor.name} registered.`);
+          e.target.reset();
+          loadDashboardStats(); // Refresh stats
+        } else {
+          throw new Error('Registration failed');
+        }
+      } catch (error) {
+        showNotification('❌ Registration failed. Please try again.', 'error');
+        console.error('Error:', error);
+      }
+    });
+
+    // Donor Search
+    // Donor Search - Frontend
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const neededBG = document.getElementById("searchBloodGroup").value;
+      const searchCity = document.getElementById("searchCity").value.trim().toLowerCase();
+      const resultsDiv = document.getElementById("results");
+
+      console.log('🔍 Frontend: Starting search for', neededBG, 'in', searchCity);
+
+      // Show loading
+      resultsDiv.innerHTML = '<div class="spinner"></div><p>Searching for donors...</p>';
+
+      try {
+        const response = await fetch(`${API_BASE}/donors/search?bloodGroup=${neededBG}&city=${searchCity}`);
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log('✅ Frontend: Search results received', data);
+
+        resultsDiv.innerHTML = "<h4>Search Results:</h4>";
+
+        if (data.exactMatches && data.exactMatches.length > 0) {
+          resultsDiv.innerHTML += `<h5>🎯 ${data.exactMatches.length} Exact Match(es) for ${neededBG} in ${searchCity.toUpperCase()}:</h5>`;
+          data.exactMatches.forEach(d => {
+            resultsDiv.innerHTML += `
+          <div class="donor-card">
+            <h4>${d.name} (${d.bloodGroup})</h4>
+            <p><strong>Age:</strong> ${d.age}</p>
+            <p><strong>City:</strong> ${d.city.charAt(0).toUpperCase() + d.city.slice(1)}</p>
+            <p><strong>Contact:</strong> ${d.contact}</p>
+            <p><strong>Last Donation:</strong> ${d.lastDonation || 'Not specified'}</p>
+            ${d.healthConditions ? `<p><strong>Health Info:</strong> ${d.healthConditions}</p>` : ''}
+          </div>`;
+          });
+        } else {
+          resultsDiv.innerHTML += `<p>😔 No exact match for ${neededBG} found in ${searchCity.toUpperCase()}.</p>`;
+        }
+
+        if (data.alternativeMatches && data.alternativeMatches.length > 0) {
+          resultsDiv.innerHTML += `<h5>🔄 ${data.alternativeMatches.length} Compatible Alternative Donor(s):</h5>`;
+          data.alternativeMatches.forEach(d => {
+            resultsDiv.innerHTML += `
+          <div class="donor-card alternative">
+            <h4>${d.name} (${d.bloodGroup})</h4>
+            <p><strong>Age:</strong> ${d.age}</p>
+            <p><strong>City:</strong> ${d.city.charAt(0).toUpperCase() + d.city.slice(1)}</p>
+            <p><strong>Contact:</strong> ${d.contact}</p>
+            <p><strong>Last Donation:</strong> ${d.lastDonation || 'Not specified'}</p>
+            <p><em>💡 Compatible with ${neededBG}</em></p>
+          </div>`;
+          });
+        }
+
+        if ((!data.exactMatches || data.exactMatches.length === 0) &&
+          (!data.alternativeMatches || data.alternativeMatches.length === 0)) {
+          resultsDiv.innerHTML += `
+        <p>❌ No compatible donors found in ${searchCity.toUpperCase()}.</p>
+        <p>💡 Try searching in nearby cities or contact the blood bank directly.</p>`;
+        }
+
+        // Show summary if available
+        if (data.summary) {
+          resultsDiv.innerHTML += `<p><small>📊 Search summary: ${data.summary.totalFound} donors found</small></p>`;
+        }
+
+      } catch (error) {
+        console.error('❌ Frontend: Search error', error);
+        resultsDiv.innerHTML = `
+      <p>❌ Error searching donors. Please try again.</p>
+      <p><small>Error details: ${error.message}</small></p>`;
+      }
+
+      resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    });
+    // Blood Request
+    document.getElementById("requestForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const request = {
+        patientName: document.getElementById("patientName").value.trim(),
+        bloodGroup: document.getElementById("requestBloodGroup").value,
+        unitsRequired: document.getElementById("unitsRequired").value,
+        hospital: document.getElementById("hospital").value.trim(),
+        city: document.getElementById("requestCity").value.trim().toLowerCase(),
+        urgency: document.getElementById("urgency").value,
+        contactPerson: document.getElementById("contactPerson").value.trim(),
+        contactNumber: document.getElementById("contactNumber").value.trim(),
+        additionalInfo: document.getElementById("additionalInfo").value.trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetch(`${API_BASE}/requests`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(request)
+        });
+
+        if (response.ok) {
+          showNotification('🆘 Blood request submitted successfully! We will contact you soon.');
+          e.target.reset();
+          loadDashboardStats(); // Refresh stats
+        } else {
+          throw new Error('Request submission failed');
+        }
+      } catch (error) {
+        showNotification('❌ Request submission failed. Please try again.', 'error');
+        console.error('Error:', error);
+      }
+    });
+
+    // Load dashboard stats when page loads
+    document.addEventListener('DOMContentLoaded', loadDashboardStats);
+  </script>
+</body>
+
+</html>

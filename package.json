@@ -1,0 +1,29 @@
+{
+    "name": "mcoe-blood-bank",
+    "version": "1.0.0",
+    "description": "Blood Bank Management System",
+    "main": "backend/server.js",
+    "scripts": {
+        "start": "node backend/server.js",
+        "dev": "nodemon backend/server.js",
+        "install-deps": "npm install"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "mongoose": "^7.5.0",
+        "cors": "^2.8.5",
+        "helmet": "^7.0.0",
+        "express-rate-limit": "^6.10.0",
+        "dotenv": "^16.3.1"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.1"
+    },
+    "keywords": [
+        "blood-bank",
+        "mongodb",
+        "express"
+    ],
+    "author": "MCOE",
+    "license": "MIT"
+}
